@@ -1,0 +1,19 @@
+services:
+  bizai:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      NODE_ENV: production
+      PORT: 8080
+      JWT_SECRET: ${JWT_SECRET:-change-this-long-random-secret}
+      JWT_ACCESS_EXPIRES_IN: 7d
+      JWT_REFRESH_EXPIRES_IN: 30d
+      SEED_DEMO: "true"
+      RATE_LIMIT_MAX: 400
+    volumes:
+      - bizai-data:/app/backend/data
+    restart: unless-stopped
+
+volumes:
+  bizai-data:
